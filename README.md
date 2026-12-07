@@ -13,7 +13,7 @@ VideoDownloader 是一套 Windows 桌面影音下載工具。貼上網址後即�
 
 官方網站：<https://videodownloader.stack-base.com>
 
-![VideoDownloader 1.1.0 主視窗](Assets/VideoDownloader-screenshot-main-window.png)
+![VideoDownloader 1.1.0 主視窗](web-assets/VideoDownloader-screenshot-main-window.png)
 
 ## 為什麼使用 VideoDownloader
 
@@ -133,6 +133,7 @@ VideoDownloader/
 ├── ViewModels/     ViewModel 基礎類別
 ├── Services/       下載、佇列、工具安裝與更新、使用者資料
 ├── Assets/         Logo 與平台圖示
+├── web-assets/     官網 CSS、預覽圖、網站圖示與社群分享素材
 ├── Tools/          Threads 解析器（yt-dlp 外掛）與可選的離線工具
 ├── installer/      Inno Setup 腳本、免安裝版啟動器與封裝腳本
 └── Tests/          冒煙測試與 Threads 解析器單元測試
