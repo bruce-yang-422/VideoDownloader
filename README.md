@@ -34,12 +34,12 @@ VideoDownloader 是一套 Windows 桌面影音下載工具。貼上網址後即�
 
 ### 下載
 
-到 [Releases](https://github.com/bruce-yang-422/VideoDownloader/releases/latest) 下載其中一個版本。兩者功能相同，都內含 .NET，不需另外安裝。
+點下表的檔名直接下載，或到 [Releases](https://github.com/bruce-yang-422/VideoDownloader/releases/latest) 查看 SHA256 校驗值。兩者功能相同，都內含 .NET，不需另外安裝。
 
 | 版本 | 檔案 | 大小 | 適合 |
 | --- | --- | --- | --- |
-| 安裝版（推薦） | `VideoDownloader-v1.1.0-Setup-x64.exe` | 約 51 MB | 想要開始功能表捷徑、自動更新下載工具 |
-| 免安裝版 | `VideoDownloader-v1.1.0-Portable-x64.exe` | 約 247 MB | 不想安裝、需要離線準備工具，或放在隨身碟使用 |
+| 安裝版（推薦） | [`VideoDownloader-v1.1.0-Setup-x64.exe`](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Setup-x64.exe) | 約 51 MB | 想要開始功能表捷徑、自動更新下載工具 |
+| 免安裝版 | [`VideoDownloader-v1.1.0-Portable-x64.exe`](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Portable-x64.exe) | 約 247 MB | 不想安裝、需要離線準備工具，或放在隨身碟使用 |
 
 > [!WARNING]
 > 兩個 EXE 都尚未進行程式碼簽署，Windows SmartScreen 可能顯示「無法辨識的發行者」。請確認檔案來自官方 Releases，再選擇「其他資訊」→「仍要執行」。
