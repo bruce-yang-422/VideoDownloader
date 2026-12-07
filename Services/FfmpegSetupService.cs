@@ -19,17 +19,20 @@ public sealed class FfmpegSetupService
     private readonly HttpClient _client;
     private readonly string _destination;
     public FfmpegSetupService(HttpClient? client = null, string? destination = null)
-    { _client = client ?? Client; _destination = destination ?? InstallDirectory; }
+    { _client = client ?? Client; _destination = destination ?? (ToolDistribution.IsPortable ? ToolDistribution.PortableFfmpegDirectory : InstallDirectory); }
 
-    public async Task EnsureAsync(IProgress<string>? progress, CancellationToken token)
+    public async Task<string?> EnsureAsync(IProgress<string>? progress, CancellationToken token, bool? checkUpdates = null)
     {
         await Gate.WaitAsync(token);
         string? stage = null;
+        var existingUsable = false;
         try
         {
             progress?.Report("正在檢查 FFmpeg…");
             var existing = _destination == InstallDirectory ? YtDlpService.FindFfmpegDirectory() : _destination;
-            if (existing is not null && await IsUsableAsync(existing, token)) return;
+            existingUsable = existing is not null && await IsUsableAsync(existing, token);
+            if (checkUpdates != true && existingUsable) return null;
+            if (checkUpdates == false) throw new InvalidOperationException("找不到可用的內附 FFmpeg，請按重試。");
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
             timeout.CancelAfter(TimeSpan.FromMinutes(10));
             var ct = timeout.Token;
@@ -44,6 +47,10 @@ public sealed class FfmpegSetupService
             var digest = asset.GetProperty("digest").GetString();
             if (digest is null || !digest.StartsWith("sha256:") || digest.Length != 71)
                 throw new InvalidDataException("FFmpeg 發行檔缺少 SHA256 資料");
+            var digestFile = Path.Combine(_destination, "release.sha256");
+            if (existingUsable && existing == _destination && File.Exists(digestFile) &&
+                string.Equals(await File.ReadAllTextAsync(digestFile, ct), digest, StringComparison.OrdinalIgnoreCase))
+                return null;
             var parent = Path.GetDirectoryName(_destination)!;
             Directory.CreateDirectory(parent);
             stage = Path.Combine(parent, ".ffmpeg-" + Guid.NewGuid().ToString("N"));
@@ -74,12 +81,22 @@ public sealed class FfmpegSetupService
                 }
             }
             if (!await IsUsableAsync(extracted, ct)) throw new InvalidDataException("FFmpeg 無法執行");
+            await File.WriteAllTextAsync(Path.Combine(extracted, "release.sha256"), digest, ct);
             ct.ThrowIfCancellationRequested();
             var backup = _destination + ".backup-" + Guid.NewGuid().ToString("N");
             var hadPrevious = Directory.Exists(_destination);
             if (hadPrevious) Directory.Move(_destination, backup);
             try { Directory.Move(extracted, _destination); }
             catch { if (hadPrevious) Directory.Move(backup, _destination); throw; }
+            if (hadPrevious)
+            {
+                try { Directory.Delete(backup, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            }
+            return null;
+        }
+        catch (Exception ex) when (existingUsable && checkUpdates == true && !token.IsCancellationRequested)
+        {
+            return $"FFmpeg 更新失敗，沿用現有版本：{ex.Message}";
         }
         finally
         {

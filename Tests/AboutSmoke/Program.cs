@@ -85,4 +85,26 @@ PumpUntil(() => Control<Button>("CheckUpdatesButton").IsEnabled);
 Check(calls == 1 && Control<TextBlock>("StatusText").Text == "測試工具檢查完成", "update action invokes the supplied workflow and refreshes versions");
 window.Close();
 Console.WriteLine("PASS: About dialog closed");
-MainLayoutTests.Run();
+var settingsFolder = Directory.CreateTempSubdirectory("VideoDownloader-ScaleTest-");
+try
+{
+    var data = new UserDataService(settingsFolder.FullName);
+    File.WriteAllText(Path.Combine(settingsFolder.FullName, "settings.json"),
+        """{"SaveDirectory":"C:\\Downloads"}""");
+    var main = new MainWindow(data);
+    var selector = main.FindControl<ComboBox>("UiScaleCombo")!;
+    var layout = main.FindControl<LayoutTransformControl>("UiLayout")!;
+    Check(selector.SelectedIndex == 0, "existing settings default to 100% scale");
+    var scales = new[] { 100, 125, 150, 175, 200 };
+    for (var index = 0; index < scales.Length; index++)
+    {
+        var percent = scales[index];
+        selector.SelectedIndex = index;
+        Check(layout.LayoutTransform is Avalonia.Media.ScaleTransform transform &&
+            transform.ScaleX == percent / 100.0 && transform.ScaleY == percent / 100.0,
+            $"main window applies {percent}% immediately");
+    }
+    var reopened = new MainWindow(data);
+    Check(reopened.FindControl<ComboBox>("UiScaleCombo")!.SelectedIndex == 4, "200% scale persists across windows");
+}
+finally { settingsFolder.Delete(recursive: true); }

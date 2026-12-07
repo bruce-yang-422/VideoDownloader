@@ -21,6 +21,7 @@
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
     </Window.Styles>
+    <LayoutTransformControl x:Name="UiLayout">
     <Grid RowDefinitions="*,Auto" Margin="20,14">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled">
             <StackPanel Spacing="10">
@@ -72,11 +73,12 @@
             <TextBlock x:Name="StatusText" Text="僅檢查下載工具更新。" FontSize="11" Classes="label" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
             <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
                 <Button x:Name="CheckUpdatesButton" Content="檢查更新" Click="CheckUpdates_Click"
-                        ToolTip.Tip="更新 yt-dlp 並確認 FFmpeg 可用；主程式需安裝新版。"/>
+                        ToolTip.Tip="檢查並更新 yt-dlp、FFmpeg 和 ffprobe。"/>
                 <Button x:Name="CopyInfoButton" Grid.Column="1" Content="複製資訊" Click="CopyInfo_Click" IsEnabled="False"
                         ToolTip.Tip="複製完整系統與工具版本資訊"/>
                 <Button Grid.Column="2" Content="關閉" Click="Close_Click"/>
             </Grid>
         </StackPanel>
     </Grid>
+    </LayoutTransformControl>
 </Window>

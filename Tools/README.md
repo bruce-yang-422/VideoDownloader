@@ -15,9 +15,10 @@ Only public content is handled; account cookies are not read.
 Plugin tests (developer Python environment with the `yt-dlp` package):
 `python -m unittest discover -s Tests/ThreadsExtractor -v`.
 
-On window startup, the application checks the local executable with `--version`
-and queries the official GitHub latest stable release. It downloads only when
-missing, invalid or older; an equal/newer local version is retained.
+The installed edition probes the local executable and checks the latest stable
+release at startup. The portable EXE starts with its bundled tools and checks
+for updates when requested from About or Retry. An equal or newer local yt-dlp
+version is retained.
 
 Runtime location: `Tools/yt-dlp.exe` under `AppContext.BaseDirectory` (for example,
 `bin/Debug/net10.0/Tools/yt-dlp.exe`). The directory must be writable to install or
@@ -47,13 +48,13 @@ sample rate, plus 16-bit/44.1 kHz and 24-bit/48 kHz presets. Increasing output
 bit depth, sample rate or bitrate cannot improve the source. Conversion uses
 an intermediate PCM WAV so matching codecs cannot bypass quality settings.
 
-FFmpeg/ffprobe are checked at startup. A working existing installation is reused;
-otherwise the GyanD/codexffmpeg essentials ZIP is downloaded and checked against
-the GitHub release asset SHA256. Only the two executables and accompanying
-LICENSE/README are extracted into a staging directory, tested, then installed at
-`%LOCALAPPDATA%/VideoDownloader/Tools/ffmpeg`. No system PATH modification is made.
-The Gyan build is linked by https://ffmpeg.org/download.html. This currently
-installs missing/broken tools; it does not automatically upgrade working FFmpeg.
+FFmpeg and ffprobe are updated together from the GyanD/codexffmpeg essentials ZIP
+after SHA256 verification and execution checks. The recorded release digest
+avoids downloading the same build again. The installed edition stores the pair
+under `%LOCALAPPDATA%/VideoDownloader/Tools/ffmpeg`. The portable edition stores
+and updates its own pair under `Tools/ffmpeg` in its extracted package. A failed
+update retains the working pair. The Gyan build is linked by
+https://ffmpeg.org/download.html.
 
 Each download uses its own staging directory, cleaned on completion/failure or
 cancellation when filesystem permissions allow. Completed files are moved to the

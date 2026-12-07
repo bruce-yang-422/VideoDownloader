@@ -216,11 +216,16 @@ public sealed class YtDlpService
 
     public static string? FindFfmpegDirectory()
     {
-        var directories = new[] { FfmpegSetupService.InstallDirectory, Path.Combine(AppContext.BaseDirectory, "Tools") }
+        if (ToolDistribution.IsPortable)
+            return HasToolPair(ToolDistribution.PortableFfmpegDirectory) ? ToolDistribution.PortableFfmpegDirectory : null;
+        var directories = new[] { FfmpegSetupService.InstallDirectory, ToolDistribution.ToolsDirectory }
             .Concat((Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator));
-        return directories.FirstOrDefault(directory => File.Exists(Path.Combine(directory, "ffmpeg.exe")) &&
-            File.Exists(Path.Combine(directory, "ffprobe.exe")));
+        return directories.FirstOrDefault(HasToolPair);
     }
+
+    private static bool HasToolPair(string directory) =>
+        !string.IsNullOrWhiteSpace(directory) && File.Exists(Path.Combine(directory, "ffmpeg.exe")) &&
+        File.Exists(Path.Combine(directory, "ffprobe.exe"));
 
     private async Task RunAsync(string[] arguments, Action<string> onOutput, CancellationToken cancellationToken, string? executable = null)
     {

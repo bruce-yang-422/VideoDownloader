@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title og-desc">
+  <title id="og-title">VideoDownloader｜免費開源的 Windows 影音下載工具</title>
+  <desc id="og-desc">貼上連結即可下載影片與音訊，支援 4K / 8K、MP4、MKV、MP3、WAV 與下載佇列。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbfdff"/>
+      <stop offset="0.55" stop-color="#eef6ff"/>
+      <stop offset="1" stop-color="#e3f0ff"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="1040" cy="80" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9fd4ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#9fd4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="80" cy="640" r="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8ff0f2" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8ff0f2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="72" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#18a8f7"/>
+      <stop offset="1" stop-color="#0754e8"/>
+    </linearGradient>
+    <linearGradient id="dl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2ee5ea"/>
+      <stop offset="0.52" stop-color="#159cff"/>
+      <stop offset="1" stop-color="#0754e8"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0872ed"/>
+      <stop offset="1" stop-color="#2ee5ea"/>
+    </linearGradient>
+    <linearGradient id="progressCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf4ff"/>
+      <stop offset="1" stop-color="#e4fbfd"/>
+    </linearGradient>
+
+    <!-- Logo gradients (from VideoDownloader-logo.svg) -->
+    <linearGradient id="tile" x1="80" y1="40" x2="932" y2="970" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#e8f3ff"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="178" y1="180" x2="850" y2="590" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#168ee8"/>
+      <stop offset="0.44" stop-color="#124d91"/>
+      <stop offset="1" stop-color="#071932"/>
+    </linearGradient>
+    <linearGradient id="screenEdge" x1="140" y1="160" x2="885" y2="618" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#24b8ff"/>
+      <stop offset="1" stop-color="#073575"/>
+    </linearGradient>
+    <linearGradient id="play" x1="412" y1="255" x2="617" y2="478" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cce9ff"/>
+    </linearGradient>
+    <linearGradient id="download" x1="401" y1="410" x2="625" y2="745" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2ee5ea"/>
+      <stop offset="0.52" stop-color="#159cff"/>
+      <stop offset="1" stop-color="#0754e8"/>
+    </linearGradient>
+
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#0a3a70" flood-opacity="0.16"/>
+    </filter>
+    <filter id="tileShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0a3a70" flood-opacity="0.16"/>
+    </filter>
+    <symbol id="logoMark" viewBox="36 36 952 952">
+      <rect x="40" y="40" width="944" height="944" rx="208" fill="url(#tile)" stroke="#d7e5f3" stroke-width="6"/>
+      <rect x="138" y="150" width="748" height="448" rx="86" fill="url(#screenEdge)"/>
+      <rect x="153" y="163" width="718" height="420" rx="72" fill="url(#screen)"/>
+      <g fill="#f7fbff">
+        <rect x="188" y="216" width="58" height="52" rx="13"/><rect x="188" y="310" width="58" height="52" rx="13"/>
+        <rect x="188" y="404" width="58" height="52" rx="13"/><rect x="188" y="498" width="58" height="52" rx="13"/>
+        <rect x="778" y="216" width="58" height="52" rx="13"/><rect x="778" y="310" width="58" height="52" rx="13"/>
+        <rect x="778" y="404" width="58" height="52" rx="13"/><rect x="778" y="498" width="58" height="52" rx="13"/>
+      </g>
+      <path d="M430 264c0-22 24-35 43-24l174 104c18 11 18 37 0 48L473 496c-19 11-43-2-43-24V264Z" fill="url(#play)" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M455 430c0-19 15-34 34-34h70c19 0 34 15 34 34v158h89c28 0 43 34 23 54L548 799c-13 13-35 13-48 0L343 642c-20-20-6-54 23-54h89V430Z" fill="url(#download)" stroke="#f8fcff" stroke-width="15" stroke-linejoin="round"/>
+      <path d="M286 687v50c0 35 28 63 63 63h350c35 0 63-28 63-63v-50" fill="none" stroke="url(#download)" stroke-width="45" stroke-linecap="round"/>
+    </symbol>
+    <clipPath id="winClip"><rect x="652" y="74" width="520" height="486" rx="16"/></clipPath>
+    <linearGradient id="thumb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb36b"/>
+      <stop offset="0.45" stop-color="#e05fa0"/>
+      <stop offset="1" stop-color="#3b3fd8"/>
+    </linearGradient>
+    <linearGradient id="indigoBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5b5df1"/>
+      <stop offset="1" stop-color="#8b8dff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glowA)"/>
+  <rect width="1200" height="630" fill="url(#glowB)"/>
+
+  <g font-family="Segoe UI, Microsoft JhengHei UI, Microsoft JhengHei, PingFang TC, Noto Sans TC, Arial, sans-serif">
+
+    <!-- Brand: logo mark + name -->
+    <use href="#logoMark" x="68" y="56" width="88" height="88" filter="url(#tileShadow)"/>
+    <text x="172" y="111" font-size="32" font-weight="800" letter-spacing="-0.5" fill="#081b38">Video<tspan fill="#0872ed">Downloader</tspan></text>
+
+    <!-- Eyebrow pill -->
+    <rect x="72" y="172" width="362" height="40" rx="20" fill="#e2f0ff"/>
+    <circle cx="96" cy="192" r="6" fill="#16b37a"/>
+    <text x="112" y="199" font-size="18" font-weight="700" fill="#0b5fc0">v1.1.0 · 安裝版 / 免安裝版 · Windows</text>
+
+    <!-- Headline -->
+    <text x="70" y="294" font-size="70" font-weight="800" letter-spacing="-1" fill="#081b38">貼上連結，</text>
+    <text x="70" y="380" font-size="70" font-weight="800" letter-spacing="-1" fill="url(#accent)">影片音訊一鍵下載</text>
+    <text x="72" y="432" font-size="25" font-weight="500" fill="#4a5875">免費、開源的 Windows 桌面影音下載工具</text>
+
+    <!-- Feature chips -->
+    <g font-size="18" font-weight="700" text-anchor="middle">
+      <rect x="72" y="460" width="148" height="42" rx="12" fill="#ffffff" stroke="#d3e3f5" stroke-width="1.5"/>
+      <text x="146" y="487" fill="#0b5fc0">4K / 8K 畫質</text>
+      <rect x="232" y="460" width="132" height="42" rx="12" fill="#ffffff" stroke="#d3e3f5" stroke-width="1.5"/>
+      <text x="298" y="487" fill="#0b5fc0">MP4 · MKV</text>
+      <rect x="376" y="460" width="132" height="42" rx="12" fill="#ffffff" stroke="#d3e3f5" stroke-width="1.5"/>
+      <text x="442" y="487" fill="#0b5fc0">MP3 · WAV</text>
+      <rect x="520" y="460" width="112" height="42" rx="12" fill="#ffffff" stroke="#d3e3f5" stroke-width="1.5"/>
+      <text x="576" y="487" fill="#0b5fc0">下載佇列</text>
+    </g>
+
+    <!-- Footer line -->
+    <text x="72" y="568" font-size="18" font-weight="600" fill="#64708a">YouTube · Facebook · Instagram · Threads · X</text>
+    <text x="72" y="596" font-size="18" font-weight="700" fill="#0872ed">videodownloader.stack-base.com</text>
+
+    <!-- App window (based on the real VideoDownloader main window) -->
+    <g filter="url(#cardShadow)">
+      <rect x="652" y="74" width="520" height="486" rx="16" fill="#f6f7fb"/>
+    </g>
+    <g clip-path="url(#winClip)">
+      <rect x="652" y="74" width="520" height="486" fill="#f6f7fb"/>
+
+      <!-- Title bar -->
+      <rect x="652" y="74" width="520" height="30" fill="#f1f3f7"/>
+      <use href="#logoMark" x="664" y="81" width="16" height="16"/>
+      <text x="686" y="93.5" font-size="10.5" fill="#1f2937">VideoDownloader</text>
+      <g stroke="#4b5563" stroke-width="1.2" fill="none" stroke-linecap="round">
+        <path d="M1094 89h10"/>
+        <rect x="1121" y="84" width="9" height="9" rx="1"/>
+        <path d="M1148 84.5l9 9M1157 84.5l-9 9"/>
+      </g>
+
+      <!-- App header -->
+      <rect x="652" y="104" width="520" height="54" fill="#ffffff"/>
+      <line x1="652" y1="158" x2="1172" y2="158" stroke="#e5e7eb"/>
+      <use href="#logoMark" x="666" y="112" width="38" height="38"/>
+      <text x="712" y="130" font-size="16" font-weight="800" fill="#111827">VideoDownloader</text>
+      <text x="712" y="145" font-size="9.5" fill="#6b7280">Universal Media Downloader</text>
+      <rect x="1000" y="118" width="104" height="24" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+      <circle cx="1014" cy="130" r="3.5" fill="#047857"/>
+      <text x="1023" y="134" font-size="10" fill="#047857">下載核心已就緒</text>
+
+      <rect x="1110" y="118" width="48" height="24" rx="7" fill="#ffffff" stroke="#d1d5db"/>
+      <text x="1118" y="134" font-size="10" fill="#1f2937">100%</text>
+      <path d="M1145 128.5l3.5 3.5 3.5-3.5" fill="none" stroke="#4b5563" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Left column -->
+      <text x="666" y="182" font-size="15" font-weight="800" fill="#111827">下載影片</text>
+      <text x="666" y="197" font-size="8.5" fill="#6b7280">支援 YouTube、Facebook、Instagram、Threads、X / Twitter 等平台。</text>
+
+      <rect x="666" y="206" width="282" height="92" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="678" y="223" font-size="9.5" font-weight="700" fill="#374151">影片網址</text>
+      <rect x="678" y="230" width="218" height="24" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+      <text x="686" y="245.5" font-size="9" fill="#374151">https://www.youtube.com/watch?v=…</text>
+      <rect x="902" y="230" width="34" height="24" rx="6" fill="#eef0fb" stroke="#c7cbf0"/>
+      <text x="919" y="245.5" font-size="9.5" fill="#3730a3" text-anchor="middle">貼上</text>
+      <rect x="678" y="262" width="258" height="28" rx="7" fill="#eef0fb"/>
+      <rect x="685" y="267" width="18" height="18" rx="5" fill="#ffffff"/>
+      <rect x="688" y="271.5" width="12" height="9" rx="2.5" fill="#ff0000"/>
+      <path d="M692.6 273.8v4.4l3.8-2.2Z" fill="#ffffff"/>
+      <text x="710" y="275" font-size="9.5" font-weight="700" fill="#1f2937">YouTube</text>
+      <text x="710" y="286" font-size="8" fill="#6b7280">已辨識來源平台</text>
+
+      <rect x="666" y="308" width="282" height="116" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="678" y="327" font-size="11" font-weight="800" fill="#111827">下載設定</text>
+      <text x="678" y="342" font-size="8.5" fill="#6b7280">下載格式</text>
+      <text x="815" y="342" font-size="8.5" fill="#6b7280">影片畫質</text>
+      <rect x="678" y="348" width="129" height="26" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+      <text x="687" y="364.5" font-size="9.5" fill="#1f2937">影片 · MP4</text>
+      <path d="M790 359l4 4 4-4" fill="none" stroke="#4b5563" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="815" y="348" width="121" height="26" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+      <text x="824" y="364.5" font-size="9.5" fill="#1f2937">2160p (4K)</text>
+      <path d="M919 359l4 4 4-4" fill="none" stroke="#4b5563" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="678" y="389" font-size="8.5" fill="#6b7280">儲存位置</text>
+      <rect x="678" y="395" width="190" height="20" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+      <text x="686" y="408.5" font-size="8.5" fill="#1f2937">D:\Downloads\VideoDownloader</text>
+      <rect x="874" y="395" width="62" height="20" rx="6" fill="#eef0fb" stroke="#c7cbf0"/>
+      <text x="905" y="408.5" font-size="8.5" fill="#3730a3" text-anchor="middle">選擇資料夾</text>
+
+      <rect x="666" y="432" width="282" height="116" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="678" y="451" font-size="11" font-weight="800" fill="#111827">下載紀錄</text>
+      <rect x="678" y="460" width="258" height="36" rx="7" fill="#f5f6ff" stroke="#c7cbf0"/>
+      <circle cx="693" cy="478" r="7" fill="#10b981"/>
+      <path d="M689.8 478.2l2.2 2.2 4.2-4.6" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="707" y="475" font-size="9" font-weight="700" fill="#1f2937">週末旅行 Vlog 精華</text>
+      <text x="707" y="488" font-size="8" fill="#6b7280">Threads · MP4 1080p · 完成</text>
+      <rect x="678" y="502" width="258" height="36" rx="7" fill="#ffffff" stroke="#e5e7eb"/>
+      <circle cx="693" cy="520" r="7" fill="#10b981"/>
+      <path d="M689.8 520.2l2.2 2.2 4.2-4.6" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="707" y="517" font-size="9" font-weight="700" fill="#1f2937">Podcast 精選片段</text>
+      <text x="707" y="530" font-size="8" fill="#6b7280">Instagram · MP3 320 kbps · 完成</text>
+
+      <!-- Right column -->
+      <rect x="960" y="172" width="198" height="158" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="972" y="191" font-size="11" font-weight="800" fill="#111827">影片資訊</text>
+      <rect x="972" y="200" width="174" height="86" rx="8" fill="url(#thumb)"/>
+      <path d="M972 258c30-14 52-6 78-18s54-22 96-8v46c0 4.4-3.6 8-8 8H980c-4.4 0-8-3.6-8-8Z" fill="#071932" opacity="0.35"/>
+      <circle cx="1059" cy="243" r="15" fill="#ffffff" opacity="0.92"/>
+      <path d="M1054.5 235.5v15l12.5-7.5Z" fill="#5b5df1"/>
+      <rect x="1110" y="270" width="30" height="12" rx="3" fill="#071932" opacity="0.7"/>
+      <text x="1125" y="279" font-size="7.5" font-weight="700" fill="#ffffff" text-anchor="middle">12:34</text>
+      <text x="972" y="303" font-size="10" font-weight="700" fill="#111827">4K 城市夜景縮時攝影</text>
+      <text x="972" y="318" font-size="8.5" fill="#6b7280">範例頻道 · 12:34</text>
+
+      <rect x="960" y="340" width="198" height="34" rx="9" fill="#5b5df1"/>
+      <text x="1059" y="361" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">開始下載 / 加入佇列</text>
+
+      <rect x="960" y="384" width="198" height="144" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="972" y="405" font-size="11" font-weight="800" fill="#111827">下載進度</text>
+      <rect x="1110" y="393" width="36" height="20" rx="6" fill="#eef0fb" stroke="#c7cbf0"/>
+      <text x="1128" y="407" font-size="11" font-weight="800" fill="#4f46e5" text-anchor="middle">73%</text>
+      <rect x="972" y="420" width="174" height="22" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="980" y="434.5" font-size="8.5" fill="#374151">下載影片串流中…</text>
+      <text x="972" y="458" font-size="8.5" fill="#6b7280">下載佔比</text>
+      <text x="1146" y="458" font-size="8.5" fill="#374151" text-anchor="end">73%</text>
+      <rect x="972" y="464" width="174" height="6" rx="3" fill="#e5e7f3"/>
+      <rect x="972" y="464" width="127" height="6" rx="3" fill="url(#indigoBar)"/>
+      <g font-size="7.5" fill="#6b7280">
+        <rect x="972" y="480" width="54" height="36" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+        <rect x="1032" y="480" width="54" height="36" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+        <rect x="1092" y="480" width="54" height="36" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+        <text x="978" y="493">速度</text><text x="1038" y="493">已下載</text><text x="1098" y="493">剩餘時間</text>
+      </g>
+      <g font-size="8.5" font-weight="700" fill="#1f2937">
+        <text x="978" y="508">12.4 MB/s</text><text x="1038" y="508">1.2 GB</text><text x="1098" y="508">00:08</text>
+      </g>
+    </g>
+    <rect x="652.5" y="74.5" width="519" height="485" rx="15.5" fill="none" stroke="#d6dfeb"/>
+  </g>
+</svg>

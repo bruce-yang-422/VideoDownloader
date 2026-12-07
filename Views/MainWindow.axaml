@@ -117,6 +117,7 @@
     <!-- =========================
          Main layout
          ========================= -->
+    <LayoutTransformControl x:Name="UiLayout">
     <Grid RowDefinitions="Auto,Auto,*">
 
         <!-- =====================
@@ -128,7 +129,7 @@
                 BorderThickness="0,0,0,1">
 
             <Grid Margin="24,12"
-                  ColumnDefinitions="*,Auto,Auto">
+                  ColumnDefinitions="*,Auto,Auto,Auto">
 
                 <Grid Grid.Column="0" ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,0,12,0">
                     <Image Source="/Assets/VideoDownloader-logo.png" Width="48" Height="48"
@@ -160,7 +161,8 @@
                                  Fill="#047857"
                                  VerticalAlignment="Center"/>
 
-                        <TextBlock x:Name="CoreStatusTextBlock" Text="下載核心待連接"
+                        <TextBlock x:Name="CoreStatusTextBlock" Text="下載核心待連接" MaxWidth="155"
+                                   TextTrimming="CharacterEllipsis"
                                    FontSize="12"
                                    Foreground="#047857"
                                    VerticalAlignment="Center"/>
@@ -172,7 +174,11 @@
 
                 </Border>
 
-                <Button Grid.Column="2" Margin="10,0,0,0" Width="36" Height="36"
+                <ComboBox x:Name="UiScaleCombo" Grid.Column="2" Margin="10,0,0,0"
+                          VerticalAlignment="Center" AutomationProperties.Name="介面縮放"
+                          ToolTip.Tip="介面縮放"/>
+
+                <Button Grid.Column="3" Margin="10,0,0,0" Width="36" Height="36"
                         Padding="0" CornerRadius="18" Background="Transparent" BorderThickness="0"
                         Classes="secondary" VerticalAlignment="Center"
                         ToolTip.Tip="關於 VideoDownloader" AutomationProperties.Name="關於 VideoDownloader"
@@ -225,7 +231,7 @@
             </Grid>
         </Border>
 
-        <ScrollViewer Grid.Row="2"
+        <ScrollViewer x:Name="MainContentScroll" Grid.Row="2"
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto">
             <Grid x:Name="MainContentGrid"
@@ -777,4 +783,5 @@
 
     </Grid>
 
+    </LayoutTransformControl>
 </Window>

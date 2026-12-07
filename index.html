@@ -1,114 +1,224 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VideoDownloader 是 Windows 桌面影音下載工具，支援常見影音平台、影片畫質與純音訊下載，提供即時進度與下載歷史紀錄管理。">
-  <meta name="keywords" content="VideoDownloader,視頻下載,影音下載器,MP4,MP3,WAV,4K,1080p,720p,Windows,YT-DLP,FFmpeg">
+  <title>VideoDownloader｜免費開源的 Windows 影片與音訊下載工具</title>
+  <meta name="description" content="VideoDownloader 是免費、開源（MIT）的 Windows 10 / 11 桌面影音下載工具，提供安裝版與免安裝版。貼上 YouTube、Facebook、Instagram、Threads 或 X 連結，即可下載 MP4、MKV 影片（最高 4K / 8K）或 MP3、WAV 音訊。">
+  <meta name="keywords" content="VideoDownloader,影片下載,影音下載工具,YouTube 下載,Instagram 下載,Threads 下載,X 影片下載,MP4,MKV,MP3,WAV,4K,8K,Windows,免安裝,portable,yt-dlp,FFmpeg,開源">
   <meta name="author" content="Bruce Yang">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://videodownloader.stack-base.com/">
+  <link rel="license" href="https://github.com/bruce-yang-422/VideoDownloader/blob/main/LICENSE">
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VideoDownloader">
   <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="VideoDownloader｜Windows 影音下載工具">
-  <meta property="og:description" content="下載視訊與音訊更快更順：支援常見平台、畫質/格式選擇、即時進度與下載歷程。">
   <meta property="og:url" content="https://videodownloader.stack-base.com/">
-  <meta property="og:image" content="https://videodownloader.stack-base.com/Assets/VideoDownloader-logo.png">
+  <meta property="og:title" content="VideoDownloader｜免費開源的 Windows 影音下載工具">
+  <meta property="og:description" content="貼上連結，影片音訊一鍵下載。v1.1.0 新增免安裝版與介面縮放。支援 YouTube、Facebook、Instagram、Threads、X，輸出 MP4、MKV、MP3、WAV，最高 4K / 8K。">
+  <meta property="og:image" content="https://videodownloader.stack-base.com/Assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="1200">
-  <meta property="og:image:alt" content="VideoDownloader Logo">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VideoDownloader：貼上連結，影片音訊一鍵下載">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@VideoDownloader">
-  <meta name="twitter:title" content="VideoDownloader｜Windows 影音下載工具">
-  <meta name="twitter:description" content="Windows 桌面影音下載工具，支援多平台影片與音訊下載。">
-  <meta name="twitter:image" content="https://videodownloader.stack-base.com/Assets/VideoDownloader-interface-v1.0.0.png">
-  <meta name="twitter:image:alt" content="VideoDownloader 介面畫面">
-  <title>VideoDownloader｜Windows 影音下載工具</title>
-  <link rel="canonical" href="https://videodownloader.stack-base.com/">
-  <link rel="icon" href="/Assets/VideoDownloader-logo.ico" type="image/x-icon">
-  <link rel="shortcut icon" href="/Assets/VideoDownloader-logo.ico" type="image/x-icon">
-  <link rel="apple-touch-icon" href="/Assets/VideoDownloader-logo.png">
-  <meta name="theme-color" content="#5b5df1">
+  <meta name="twitter:title" content="VideoDownloader｜免費開源的 Windows 影音下載工具">
+  <meta name="twitter:description" content="貼上連結，影片音訊一鍵下載。支援 MP4、MKV、MP3、WAV，最高 4K / 8K。">
+  <meta name="twitter:image" content="https://videodownloader.stack-base.com/Assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="VideoDownloader：貼上連結，影片音訊一鍵下載">
+
+  <link rel="icon" href="/Assets/VideoDownloader-logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/Assets/VideoDownloader-logo.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/Assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0872ed">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://videodownloader.stack-base.com/#website",
+        "url": "https://videodownloader.stack-base.com/",
+        "name": "VideoDownloader",
+        "inLanguage": "zh-Hant-TW",
+        "publisher": { "@id": "https://videodownloader.stack-base.com/#author" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://videodownloader.stack-base.com/#author",
+        "name": "Bruce Yang",
+        "url": "https://github.com/bruce-yang-422"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://videodownloader.stack-base.com/#webpage",
+        "url": "https://videodownloader.stack-base.com/",
+        "name": "VideoDownloader｜免費開源的 Windows 影片與音訊下載工具",
+        "inLanguage": "zh-Hant-TW",
+        "isPartOf": { "@id": "https://videodownloader.stack-base.com/#website" },
+        "about": { "@id": "https://videodownloader.stack-base.com/#software" },
+        "primaryImageOfPage": "https://videodownloader.stack-base.com/Assets/og-image.jpg",
+        "datePublished": "2026-09-10",
+        "dateModified": "2026-12-07"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://videodownloader.stack-base.com/#software",
+        "name": "VideoDownloader",
+        "description": "免費、開源的 Windows 桌面影音下載工具。貼上網址後可預覽影片資訊，下載 MP4、MKV 影片或 MP3、WAV 音訊。下載核心使用 yt-dlp，合併與轉檔使用 FFmpeg。",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "processorRequirements": "x64",
+        "storageRequirements": "安裝版約 230 MB；免安裝版約 700 MB（含首次解開的檔案）",
+        "softwareVersion": "1.1.0",
+        "datePublished": "2026-09-10",
+        "dateModified": "2026-12-07",
+        "releaseNotes": "https://github.com/bruce-yang-422/VideoDownloader/releases/tag/v1.1.0",
+        "fileSize": "51 MB",
+        "inLanguage": "zh-Hant-TW",
+        "url": "https://videodownloader.stack-base.com/",
+        "downloadUrl": ["https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Setup-x64.exe", "https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Portable-x64.exe"],
+        "image": "https://videodownloader.stack-base.com/Assets/VideoDownloader-logo-512.png",
+        "screenshot": "https://videodownloader.stack-base.com/Assets/VideoDownloader-screenshot-main-window.png",
+        "license": "https://opensource.org/license/mit",
+        "isAccessibleForFree": true,
+        "author": { "@id": "https://videodownloader.stack-base.com/#author" },
+        "sameAs": ["https://github.com/bruce-yang-422/VideoDownloader"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+        "featureList": [
+          "支援 YouTube、Facebook、Instagram、Threads、X / Twitter",
+          "MP4、MKV 影片，依來源最高 4K / 8K",
+          "MP3（VBR、96–320 kbps）與 WAV（16 / 24-bit）純音訊",
+          "多筆下載佇列與取消下載",
+          "即時進度、速度與剩餘時間",
+          "最近 100 筆下載紀錄",
+          "自動安裝並更新 yt-dlp 與 FFmpeg（SHA256 驗證）",
+          "免安裝版內附 yt-dlp、FFmpeg 與 ffprobe",
+          "介面縮放 100%–200%"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://videodownloader.stack-base.com/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "VideoDownloader 是免費的嗎？", "acceptedAnswer": { "@type": "Answer", "text": "是。VideoDownloader 可免費使用、沒有廣告，原始碼以 MIT 授權公開在 GitHub。" } },
+          { "@type": "Question", "name": "支援哪些網站與輸出格式？", "acceptedAnswer": { "@type": "Answer", "text": "可辨識 YouTube、Facebook、Instagram、Threads 與 X / Twitter。影片可輸出 MP4 或 MKV，純音訊可輸出 MP3 或 WAV。實際能否下載，仍取決於來源提供的格式與存取權限。" } },
+          { "@type": "Question", "name": "需要另外安裝 .NET、yt-dlp 或 FFmpeg 嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不需要。兩個版本都已內含 .NET 執行環境。安裝版第一次啟動時會自動下載 yt-dlp 與 FFmpeg，並以 SHA256 驗證；免安裝版已內附這些工具。" } },
+          { "@type": "Question", "name": "安裝版和免安裝版有什麼不同？", "acceptedAnswer": { "@type": "Answer", "text": "安裝版約 51 MB，會建立開始功能表捷徑，第一次啟動時下載 yt-dlp 與 FFmpeg，之後啟動時自動檢查更新。免安裝版約 247 MB，內附所有工具，雙擊即可執行；第一次執行會解開到本機使用者資料夾，工具更新需從「關於」手動檢查。" } },
+          { "@type": "Question", "name": "為什麼有些影片無法取得或下載？", "acceptedAnswer": { "@type": "Answer", "text": "影片可能受到平台地區限制、年齡限制、來源下架或平台規則影響。請確認網址可在瀏覽器正常開啟，並稍後再試。" } },
+          { "@type": "Question", "name": "私人或需要登入的影片可以下載嗎？", "acceptedAnswer": { "@type": "Answer", "text": "目前主要支援公開可存取的內容。私人影片或需要登入、Cookie 驗證的內容可能無法取得。" } },
+          { "@type": "Question", "name": "第一次啟動為什麼需要等待？", "acceptedAnswer": { "@type": "Answer", "text": "安裝版第一次啟動會自動下載 yt-dlp 與 FFmpeg，需要一些時間與網路連線；免安裝版第一次執行則需要時間解開內附檔案。" } },
+          { "@type": "Question", "name": "下載核心準備失敗怎麼辦？", "acceptedAnswer": { "@type": "Answer", "text": "請確認網路連線正常後按「重試」。若仍然失敗，請到 GitHub Issues 回報錯誤訊息與系統版本。" } },
+          { "@type": "Question", "name": "為什麼下載到 100% 還沒有完成？", "acceptedAnswer": { "@type": "Answer", "text": "100% 代表串流下載完成，程式可能還在進行影片合併、轉檔或音訊處理，完成後才會顯示最終狀態。" } },
+          { "@type": "Question", "name": "為什麼 Windows 顯示未知發行者？", "acceptedAnswer": { "@type": "Answer", "text": "目前安裝程式尚未加入 Windows 程式碼簽章，因此 SmartScreen 可能顯示未知發行者。請確認安裝檔來自本網站或官方 GitHub Releases。" } },
+          { "@type": "Question", "name": "MP3 的 128 / 192 / 256 / 320 kbps 要怎麼選？", "acceptedAnswer": { "@type": "Answer", "text": "MP3 位元率越高檔案越大，但不會超過來源本身的音質。一般使用可選 192 或 256 kbps；想保留最佳可用品質時選擇「最佳音質」即可。" } },
+          { "@type": "Question", "name": "為什麼畫質選單沒有 4K 或其他選項？", "acceptedAnswer": { "@type": "Answer", "text": "畫質選項會依影片來源實際提供的格式產生。來源只有 720p 時不會顯示 1080p 或 4K，避免選到不存在的串流。" } },
+          { "@type": "Question", "name": "影片格式與畫質可以分開選嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。影片可選 MP4 或 MKV，再依來源選擇可用畫質；純音訊則可選 MP3 或 WAV 與對應的音訊品質。" } }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       color-scheme: light;
-      --ink: #17213a;
-      --muted: #64708a;
-      --line: #dde5f2;
+      --ink: #0f1d36;
+      --muted: #5d6b85;
+      --line: #dbe6f3;
       --surface: #ffffff;
-      --primary: #5b5df1;
-      --primary-dark: #4649d3;
-      --cyan: #0bb8d4;
-      --soft: #f3f6ff;
+      --primary: #0872ed;
+      --primary-dark: #0657bd;
+      --primary-soft: #e6f2ff;
+      --primary-text: #0b5fc0;
+      --cyan: #19c6e6;
+      --navy: #0b1f3f;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-width: 320px;
-      font-family: "Segoe UI", "Microsoft JhengHei", system-ui, sans-serif;
+      font-family: "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", system-ui, sans-serif;
       color: var(--ink);
-      background: linear-gradient(135deg, #fafbff 0%, #eef4ff 48%, #f8f6ff 100%);
+      background: linear-gradient(135deg, #fbfdff 0%, #eef6ff 48%, #f4f9ff 100%);
     }
     .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
     header { padding: 22px 0; }
     nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 18px; font-weight: 750; }
     .brand img { width: 38px; height: 38px; border-radius: 11px; }
+    .brand b { color: var(--primary); font-weight: 750; }
     .header-actions { display: flex; align-items: center; gap: 18px; }
-    .header-github { color: #4b5370; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .header-github { color: #44506b; font-size: 14px; font-weight: 700; text-decoration: none; }
     .header-github:hover { color: var(--primary); }
     .version { color: var(--muted); font-size: 14px; }
     .hero { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 64px; padding: 52px 0 20px; }
-    .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; color: #3e42b8; background: #e8e9ff; border-radius: 100px; font-size: 14px; font-weight: 700; }
-    .eyebrow::before { content: "●"; color: #26bb80; font-size: 11px; }
-    h1 { margin: 20px 0; font-size: clamp(42px, 6vw, 68px); line-height: 1.08; letter-spacing: -2.5px; }
-    h1 span { color: var(--primary); }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; color: var(--primary-text); background: var(--primary-soft); border-radius: 100px; font-size: 14px; font-weight: 700; }
+    .eyebrow::before { content: "●"; color: #16b37a; font-size: 11px; }
+    h1 { margin: 20px 0; font-size: clamp(42px, 5.2vw, 60px); line-height: 1.12; letter-spacing: -1.5px; }
+    h1 .line { display: block; white-space: nowrap; }
+    h1 .accent { background: linear-gradient(90deg, #18a8f7, #0754e8); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .lead { max-width: 570px; margin: 0; color: var(--muted); font-size: 18px; line-height: 1.8; }
+    .lead strong { color: var(--ink); font-weight: 650; }
     .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 31px; }
     .button { display: inline-flex; min-height: 52px; padding: 0 22px; align-items: center; justify-content: center; border-radius: 13px; text-decoration: none; font-weight: 750; transition: transform .2s, box-shadow .2s; }
     .button:hover { transform: translateY(-2px); }
-    .button:focus-visible, .header-github:focus-visible, .footer-links a:focus-visible, .github-link:focus-visible { outline: 3px solid #8b8dff; outline-offset: 3px; }
-    .primary { color: white; background: linear-gradient(135deg, var(--primary), #7274ff); box-shadow: 0 13px 30px #5b5df144; }
-    .secondary { color: #3d4660; border: 1px solid var(--line); background: white; }
-    .note { margin-top: 14px; color: #7b859a; font-size: 13px; }
-    .preview { position: relative; padding: 4px; overflow: hidden; border: 1px solid #e3e8f8; border-radius: 22px; background: #ffffffc9; box-shadow: 0 32px 70px #273f7c1c; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #6fb7ff; outline-offset: 3px; }
+    .primary { color: white; background: linear-gradient(135deg, var(--primary), #18a8f7); box-shadow: 0 13px 30px #0872ed40; }
+    .secondary { color: #33415c; border: 1px solid var(--line); background: white; }
+    .note { margin-top: 14px; color: #74819a; font-size: 13px; }
+    .preview { position: relative; padding: 4px; overflow: hidden; border: 1px solid #e0e9f6; border-radius: 22px; background: #ffffffc9; box-shadow: 0 32px 70px #0a3a701c; }
     .preview img { display: block; width: 100%; height: auto; border-radius: 18px; clip-path: inset(0 round 18px); }
     .platforms-wrap { padding: 20px 0 4px; }
-    .platforms-label { margin: 0 0 10px; color: #8b95aa; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-align: center; }
-    .platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; color: #66728e; font-size: 13px; font-weight: 700; }
+    .platforms-label { margin: 0 0 10px; color: #8693aa; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-align: center; }
+    .platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 0; padding: 0; list-style: none; color: #5f6c88; font-size: 13px; font-weight: 700; }
     .platform { display: inline-flex; align-items: center; gap: 7px; }
-    .platform-icon { display: grid; width: 30px; height: 30px; place-items: center; padding: 4px; border: 1px solid #e2e5ee; border-radius: 9px; background: #fff; box-shadow: 0 2px 7px #26386e0d; }
+    .platform-icon { display: grid; width: 30px; height: 30px; place-items: center; padding: 4px; border: 1px solid #e0e6ef; border-radius: 9px; background: #fff; box-shadow: 0 2px 7px #0a3a700d; }
     .platform-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .window { overflow: hidden; border: 1px solid #dce4f5; border-radius: 17px; background: #f8faff; }
-    .window-head { display: flex; gap: 6px; align-items: center; height: 45px; padding: 0 16px; border-bottom: 1px solid var(--line); background: white; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #ffbd59; }.dot:nth-child(2){background:#6ed99f}.dot:nth-child(3){background:#8fa1c3}
-    .window-title { margin-left: 7px; color: #596783; font-size: 12px; font-weight: 650; }
-    .content { padding: 23px; }
-    .url { display: flex; height: 43px; align-items: center; padding: 0 13px; border: 1px solid #ccd7ef; border-radius: 9px; color: #9aa5b8; background: white; font-size: 12px; }
-    .url b { margin-left: auto; padding: 7px 11px; border-radius: 7px; color: white; background: var(--primary); font-size: 11px; }
-    .media { display: flex; gap: 14px; margin-top: 18px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: white; }
-    .thumb { width: 92px; height: 62px; border-radius: 8px; background: linear-gradient(135deg, #8267ff, #28c3dd); }
-    .lines { flex: 1; padding-top: 4px; }.line { height: 8px; margin-bottom: 9px; border-radius: 9px; background: #e3e9f6; }.line:first-child { width: 88%; background: #bfcaf1; }.line:nth-child(2) { width: 55%; }.line:nth-child(3) { width: 36%; }
-    .download-card { margin-top: 17px; padding: 15px; border-radius: 12px; background: linear-gradient(135deg, #eef0ff, #e7f9fc); }
-    .card-row { display: flex; align-items: center; justify-content: space-between; color: #3d4b67; font-size: 12px; font-weight: 700; }.progress { height: 8px; margin: 12px 0 8px; overflow: hidden; border-radius: 8px; background: #d7dff2; }.progress i { display: block; width: 73%; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--primary), var(--cyan)); }
     section { padding: 82px 0; }
     .features-section { padding-top: 28px; }
     .section-title { margin: 0 auto 38px; max-width: 690px; text-align: center; }.section-title h2 { margin: 0 0 12px; font-size: 34px; letter-spacing: -1px; }.section-title p { margin: 0; color: var(--muted); line-height: 1.7; }
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }.feature { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }.icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: #eceeff; color: var(--primary); font-size: 20px; }.feature h3 { margin: 18px 0 8px; font-size: 17px; }.feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-    .download { padding: 70px 0; background: #20275a; color: white; text-align: center; }.download h2 { margin: 0 0 13px; font-size: 35px; }.download p { margin: 0 auto 26px; max-width: 610px; color: #cfd5f4; line-height: 1.75; }.download .primary { background: white; color: #4144cf; box-shadow: none; }.requirements { margin-top: 18px; color: #abb7e7; font-size: 13px; }.trust-line { margin-top: 22px; color: #b8c1e8; font-size: 12px; }.github-link { display: inline-block; margin-top: 8px; color: #c4cbed; font-size: 12px; font-weight: 600; text-underline-offset: 3px; }
-    .release { padding: 48px 0 52px; background: #f6f8ff; border-top: 1px solid #e2e8f5; border-bottom: 1px solid #e2e8f5; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }.feature { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }.icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--primary-soft); color: var(--primary); font-size: 20px; }.feature h3 { margin: 18px 0 8px; font-size: 17px; }.feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .about { padding-top: 10px; }
+    .about-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 22px; align-items: start; }
+    .about-text h2 { margin: 0 0 14px; font-size: 30px; letter-spacing: -.8px; }
+    .about-text p { margin: 0 0 14px; color: var(--muted); line-height: 1.8; }
+    .about-text p strong { color: var(--ink); }
+    .facts { display: grid; grid-template-columns: 112px 1fr; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: white; font-size: 14px; }
+    .facts dt, .facts dd { margin: 0; padding: 12px 18px; border-bottom: 1px solid #edf2f9; line-height: 1.6; }
+    .facts dt { color: #6b7891; font-weight: 700; background: #f7faff; }
+    .facts dd { color: var(--ink); }
+    .facts dt:last-of-type, .facts dd:last-of-type { border-bottom: 0; }
+    .steps-section { padding-top: 30px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { position: relative; padding: 24px 22px 22px; border: 1px solid var(--line); border-radius: 18px; background: white; counter-increment: step; }
+    .steps li::before { content: counter(step); display: grid; width: 34px; height: 34px; margin-bottom: 14px; place-items: center; border-radius: 50%; color: white; background: linear-gradient(135deg, var(--primary), #18a8f7); font-weight: 800; }
+    .steps h3 { margin: 0 0 6px; font-size: 16px; }
+    .steps p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .download { padding: 70px 0; background: var(--navy); color: white; text-align: center; }.download h2 { margin: 0 0 13px; font-size: 35px; }.download p { margin: 0 auto 26px; max-width: 610px; color: #cbd8ef; line-height: 1.75; }.download .primary { background: white; color: var(--primary-dark); box-shadow: none; }.requirements { margin-top: 18px; color: #a9bbdd; font-size: 13px; }.trust-line { margin-top: 22px; color: #b6c5e3; font-size: 12px; }.github-link { display: inline-block; margin-top: 8px; color: #c2d0ec; font-size: 12px; font-weight: 600; text-underline-offset: 3px; }
+    .note a { color: var(--primary); }
+    .editions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 860px; margin: 0 auto; text-align: left; }
+    .edition { display: flex; flex-direction: column; padding: 26px; border: 1px solid #ffffff1f; border-radius: 18px; background: #ffffff0d; }
+    .edition h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 20px; }
+    .edition h3 span { padding: 3px 9px; border-radius: 100px; color: #0b1f3f; background: #7fd3ff; font-size: 12px; }
+    .edition ul { flex: 1; margin: 0 0 22px; padding-left: 18px; color: #cbd8ef; font-size: 14px; line-height: 1.75; }
+    .edition .button { width: 100%; }
+    .edition code { display: block; margin-top: 10px; color: #93a6cc; font: 12px/1.4 Consolas, monospace; text-align: center; word-break: break-all; }
+    .release { padding: 48px 0 52px; background: #f4f8ff; border-top: 1px solid #e0e8f4; border-bottom: 1px solid #e0e8f4; }
     .release-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 22px; align-items: stretch; }
-    .release-card { padding: 24px 26px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 12px 30px #2e43800b; }
-    .release-card h3 { margin: 0 0 14px; font-size: 18px; }
+    .release-card { padding: 24px 26px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 12px 30px #0a3a700b; }
+    .release-card h2 { margin: 0 0 14px; font-size: 18px; }
     .release-card p { margin: 0; color: var(--muted); line-height: 1.75; font-size: 14px; }
     .release-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .release-meta span { padding: 6px 10px; border-radius: 8px; color: #4a50c9; background: #eceeff; font-size: 12px; font-weight: 700; }
+    .release-meta span { padding: 6px 10px; border-radius: 8px; color: var(--primary-text); background: var(--primary-soft); font-size: 12px; font-weight: 700; }
     .system-card { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
-    .system-card h4 { margin: 0 0 9px; font-size: 14px; }
+    .system-card h3 { margin: 0 0 9px; font-size: 14px; }
     .system-card p { font-size: 13px; line-height: 1.65; }
     .release-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; line-height: 1.6; }
     .release-list li { display: flex; align-items: flex-start; gap: 0; }
-    .release-list li::before { content: "✓"; flex: 0 0 24px; color: #4d55dc; font-weight: 800; }
+    .release-list li::before { content: "✓"; flex: 0 0 24px; color: var(--primary); font-weight: 800; }
     .faq { padding: 64px 0 70px; }
     .faq-list { display: grid; gap: 10px; max-width: 780px; margin: 0 auto; }
     .faq-item { border: 1px solid var(--line); border-radius: 13px; background: white; }
@@ -117,26 +227,34 @@
     .faq-item summary::after { content: "+"; float: right; color: var(--primary); font-size: 20px; line-height: 16px; }
     .faq-item[open] summary::after { content: "−"; }
     .faq-item p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
-    footer { padding: 34px 0 30px; color: #748099; font-size: 13px; text-align: center; }
+    footer { padding: 34px 0 30px; color: #6f7c95; font-size: 13px; text-align: center; }
     .footer-brand { margin-bottom: 12px; color: var(--ink); font-size: 16px; font-weight: 800; }
     .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-bottom: 18px; }
-    .footer-links a { color: #596680; text-decoration: none; }
+    .footer-links a { color: #52607b; text-decoration: none; }
     .footer-links a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
     .footer-meta { display: grid; gap: 5px; }
+    .disclaimer { max-width: 620px; margin: 14px auto 0; color: #8390a8; font-size: 12px; line-height: 1.6; }
+    @media (max-width: 960px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 28px, 560px); }
       header { padding: 16px 0; }
       .brand { font-size: 16px; }.brand img { width: 34px; height: 34px; }
       .header-actions { gap: 11px; }.header-github { font-size: 13px; }
       .hero { grid-template-columns: 1fr; gap: 30px; padding: 34px 0 8px; }
-      h1 { margin: 16px 0; font-size: clamp(38px, 11vw, 54px); letter-spacing: -1.6px; }
+      h1 { margin: 16px 0; font-size: clamp(30px, 9.2vw, 52px); letter-spacing: -1px; }
       .lead { font-size: 16px; line-height: 1.7; }.actions { margin-top: 24px; }.actions .button { width: 100%; }
       .preview { max-width: 560px; padding: 3px; border-radius: 18px; }.preview img { border-radius: 14px; }
       .platforms-wrap { padding-top: 18px; }.platforms { gap: 10px 16px; font-size: 12px; }
-      section { padding: 60px 0; }.features-section { padding-top: 24px; }
+      section { padding: 60px 0; }.features-section { padding-top: 24px; }.about { padding-top: 0; }.steps-section { padding-top: 10px; }
       .section-title { margin-bottom: 28px; }.section-title h2 { font-size: 29px; }.section-title p { font-size: 14px; }
       .features { grid-template-columns: 1fr; gap: 12px; }.feature { padding: 21px; }.feature h3 { margin-top: 14px; }
-      .download { padding: 56px 0; }.download h2 { font-size: 30px; }.download p { font-size: 14px; }.download .button { width: 100%; }
+      .about-text h2 { font-size: 26px; }.about-text p { font-size: 15px; }
+      .facts { grid-template-columns: 92px 1fr; font-size: 13px; }.facts dt, .facts dd { padding: 11px 13px; }
+      .steps { grid-template-columns: 1fr; gap: 12px; }
+      .download { padding: 56px 0; }.download h2 { font-size: 30px; }.download p { font-size: 14px; }.editions { grid-template-columns: 1fr; }.edition { padding: 21px; }
       .release { padding: 38px 0 44px; }.release-grid { grid-template-columns: 1fr; gap: 13px; }.release-card { padding: 21px; }
       .faq { padding: 48px 0 54px; }.faq-item summary { padding: 15px 16px; font-size: 14px; }.faq-item p { padding: 0 16px 16px; font-size: 13px; }
       footer { padding: 27px 0; }.footer-links { gap: 8px 14px; }
@@ -147,11 +265,11 @@
 </head>
 <body>
   <header class="wrap">
-    <nav>
-      <a class="brand" href="#top"><img src="Assets/VideoDownloader-logo.png" alt="VideoDownloader Logo">VideoDownloader</a>
+    <nav aria-label="主要導覽">
+      <a class="brand" href="#top"><img src="Assets/VideoDownloader-logo-96.png" width="38" height="38" alt=""><span>Video<b>Downloader</b></span></a>
       <div class="header-actions">
         <a class="header-github" href="https://github.com/bruce-yang-422/VideoDownloader" target="_blank" rel="noopener">GitHub</a>
-        <span class="version">Windows x64 · v1.0.0</span>
+        <span class="version">Windows x64 · v1.1.0</span>
       </div>
     </nav>
   </header>
@@ -159,81 +277,139 @@
   <main id="top">
     <div class="wrap hero">
       <div>
-        <div class="eyebrow">Version 1.0.0 正式版</div>
-        <h1>下載喜愛的<br><span>影音內容</span>更簡單。</h1>
-        <p class="lead">VideoDownloader 是專為 Windows 打造的桌面影音下載工具。貼上連結、選擇格式與品質，便能將影片或音訊儲存到你的電腦。</p>
+        <div class="eyebrow">v1.1.0 新增免安裝版 · 免費開源</div>
+        <h1><span class="line">貼上連結，</span><span class="line"><span class="accent">影片音訊</span>一鍵下載。</span></h1>
+        <p class="lead"><strong>VideoDownloader</strong> 是免費、開源的 <strong>Windows 影音下載工具</strong>。貼上 YouTube、Instagram、Threads 等網址，選好格式與畫質，就能把影片或音訊存到電腦。</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.0.0/VideoDownloader-v1.0.0-Setup-x64.exe">下載 Windows 安裝程式</a>
+          <a class="button primary" href="https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Setup-x64.exe">下載安裝版</a>
+          <a class="button secondary" href="https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Portable-x64.exe">下載免安裝版</a>
         </div>
-        <div class="note">免費使用 · Windows 10 / 11 · x64</div>
+        <div class="note">安裝版約 51 MB · 免安裝版約 247 MB · Windows 10 / 11 x64 · <a href="#download">比較兩個版本</a></div>
       </div>
       <div class="preview">
-        <img src="Assets/VideoDownloader-interface-v1.0.0.png" alt="VideoDownloader 程式介面">
+        <img src="Assets/VideoDownloader-screenshot-main-window.png" width="1500" height="1423" fetchpriority="high" alt="VideoDownloader 1.1.0 主視窗：網址輸入欄、下載設定、影片資訊、下載進度與介面縮放選單">
       </div>
     </div>
-    <div class="wrap platforms-wrap" aria-label="支援平台">
-      <p class="platforms-label">支援平台</p>
-      <div class="platforms">
-      <span class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-youtube.svg" alt=""></span>YouTube</span>
-      <span class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-facebook.svg" alt=""></span>Facebook</span>
-      <span class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-instagram.svg" alt=""></span>Instagram</span>
-      <span class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-threads.svg" alt=""></span>Threads</span>
-      <span class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-x.svg" alt=""></span>X / Twitter</span>
-      </div>
+    <div class="wrap platforms-wrap">
+      <p class="platforms-label" id="platforms-label">支援平台</p>
+      <ul class="platforms" aria-labelledby="platforms-label">
+        <li class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-youtube.svg" width="22" height="22" alt=""></span>YouTube</li>
+        <li class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-facebook.svg" width="22" height="22" alt=""></span>Facebook</li>
+        <li class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-instagram.svg" width="22" height="22" alt=""></span>Instagram</li>
+        <li class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-threads.svg" width="22" height="22" alt=""></span>Threads</li>
+        <li class="platform"><span class="platform-icon"><img class="platform-logo" src="Assets/platform-x.svg" width="22" height="22" alt=""></span>X / Twitter</li>
+      </ul>
     </div>
 
-    <section class="wrap features-section">
-      <div class="section-title"><h2>一個流程，完成下載</h2><p>自動取得影音資訊與可用格式，讓你用最少操作完成下載。</p></div>
+    <section class="wrap features-section" id="features" aria-labelledby="features-title">
+      <div class="section-title"><h2 id="features-title">一個流程，完成下載</h2><p>自動取得影音資訊與可用格式，讓你用最少操作完成下載。</p></div>
       <div class="features">
-        <article class="feature"><div class="icon">↗</div><h3>貼上連結即可開始</h3><p>支援 YouTube、Facebook、Instagram、Threads 與 X / Twitter 等常見平台。</p></article>
-        <article class="feature"><div class="icon">◫</div><h3>選擇畫質與格式</h3><p>依來源提供的格式選擇 MP4、MKV 或 4K、1080p、720p 等畫質。</p></article>
-        <article class="feature"><div class="icon">♫</div><h3>儲存純音訊</h3><p>支援 MP3 與 WAV，並可選擇適合需求的音訊品質。</p></article>
-        <article class="feature"><div class="icon">◌</div><h3>掌握即時進度</h3><p>顯示下載百分比、傳輸速度、剩餘時間與處理狀態。</p></article>
-        <article class="feature"><div class="icon">☷</div><h3>多筆下載佇列</h3><p>一次加入多個任務，依序處理並保留下載歷史紀錄。</p></article>
-        <article class="feature"><div class="icon">✓</div><h3>自動準備核心工具</h3><p>首次啟動時自動準備 yt-dlp 與 FFmpeg，減少額外設定。</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true">↗</div><h3>貼上連結即可開始</h3><p>支援 YouTube、Facebook、Instagram、Threads 與 X / Twitter，也能解析 Threads 分享連結與 Instagram 輪播貼文。</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true">◫</div><h3>選擇畫質與格式</h3><p>輸出 MP4 或 MKV，依來源實際提供的格式列出 8K、4K、1080p、720p 等畫質，預設選最高畫質。</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true">♫</div><h3>儲存純音訊</h3><p>MP3 可選最佳音質（VBR）或 96–320 kbps；WAV 可選 16-bit 或 24-bit 與取樣率。</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true">◌</div><h3>掌握即時進度</h3><p>顯示下載百分比、傳輸速度、剩餘時間，以及 FFmpeg 合併與轉檔階段。</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true">☷</div><h3>下載佇列與紀錄</h3><p>下載中可繼續加入網址，逐筆處理；保留最近 100 筆紀錄，可直接開啟檔案或資料夾。</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true">✓</div><h3>自動準備核心工具</h3><p>安裝版自動下載並更新 yt-dlp 與 FFmpeg，以 SHA256 驗證；免安裝版已內附，離線也能完成準備。</p></article>
       </div>
     </section>
 
-    <section class="download" id="download">
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 id="about-title">VideoDownloader 是什麼？</h2>
+          <p><strong>VideoDownloader 是一套免費、開源的 Windows 桌面影音下載工具</strong>，由 Bruce Yang 以 C#、.NET 10 與 Avalonia 開發，原始碼以 MIT 授權公開在 GitHub。</p>
+          <p>它使用 <strong>yt-dlp</strong> 取得影片資訊與下載媒體，再用 <strong>FFmpeg</strong> 合併影音或轉換成 MP3、WAV。使用者不需要開啟命令列或記任何參數，只要貼上網址、選擇格式與品質即可。</p>
+          <p>同名檔案會自動加上編號，不會覆寫既有檔案。程式不會讀取瀏覽器 Cookie 或帳號資料，因此只能下載公開可存取的內容。</p>
+        </div>
+        <dl class="facts" aria-label="VideoDownloader 規格摘要">
+          <dt>最新版本</dt><dd>1.1.0（2026-12-07）</dd>
+          <dt>發行方式</dt><dd>安裝版（約 51 MB）、免安裝版（約 247 MB）</dd>
+          <dt>作業系統</dt><dd>Windows 10 / 11，x64</dd>
+          <dt>價格</dt><dd>免費，無廣告</dd>
+          <dt>授權</dt><dd>MIT 開放原始碼</dd>
+          <dt>支援平台</dt><dd>YouTube、Facebook、Instagram、Threads、X / Twitter</dd>
+          <dt>影片格式</dt><dd>MP4、MKV，依來源最高 4K / 8K</dd>
+          <dt>音訊格式</dt><dd>MP3（VBR、96–320 kbps）、WAV（16 / 24-bit）</dd>
+          <dt>下載核心</dt><dd>yt-dlp、FFmpeg（自動安裝與更新）</dd>
+          <dt>開發者</dt><dd>Bruce Yang</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap steps-section" id="how-to" aria-labelledby="how-to-title">
+      <div class="section-title"><h2 id="how-to-title">如何用 VideoDownloader 下載影片？</h2><p>四個步驟，從安裝到完成下載。</p></div>
+      <ol class="steps">
+        <li><h3>下載程式</h3><p>安裝版完成安裝後從開始功能表開啟；免安裝版直接雙擊 EXE 即可。</p></li>
+        <li><h3>貼上影片網址</h3><p>程式會自動讀取標題、作者、時長與縮圖。</p></li>
+        <li><h3>選擇格式與品質</h3><p>影片選 MP4 / MKV 與畫質，音訊選 MP3 / WAV 與音質。</p></li>
+        <li><h3>開始下載</h3><p>查看即時進度，完成後直接開啟檔案或下載資料夾。</p></li>
+      </ol>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
       <div class="wrap">
-        <h2>準備好開始了嗎？</h2>
-        <p>下載安裝程式後，依照精靈完成安裝，即可從開始功能表或桌面捷徑開啟 VideoDownloader。</p>
-        <a class="button primary" href="https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.0.0/VideoDownloader-v1.0.0-Setup-x64.exe">下載 VideoDownloader v1.0.0</a>
-        <div class="requirements">Windows 10 / 11 x64 · 需要網際網路連線</div>
-        <div class="trust-line">免費使用 · 開放原始碼 · 無廣告</div>
-        <a class="github-link" href="https://github.com/bruce-yang-422/VideoDownloader" target="_blank" rel="noopener">查看 GitHub 原始碼 ↗</a>
+        <h2 id="download-title">下載 VideoDownloader v1.1.0</h2>
+        <p>兩個版本功能相同，都已內含 .NET 執行環境。依使用習慣選一個即可。</p>
+        <div class="editions">
+          <article class="edition">
+            <h3>安裝版 <span>推薦</span></h3>
+            <ul>
+              <li>檔案約 51 MB，安裝後約佔 230 MB</li>
+              <li>建立開始功能表與桌面捷徑，不需系統管理員權限</li>
+              <li>第一次啟動下載 yt-dlp 與 FFmpeg，之後自動檢查更新</li>
+            </ul>
+            <a class="button primary" href="https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Setup-x64.exe">下載安裝版</a>
+            <code>VideoDownloader-v1.1.0-Setup-x64.exe</code>
+          </article>
+          <article class="edition">
+            <h3>免安裝版</h3>
+            <ul>
+              <li>檔案約 247 MB，首次執行另需約 450 MB 空間</li>
+              <li>雙擊即可執行，內附 yt-dlp、FFmpeg 與 ffprobe</li>
+              <li>工具準備可離線完成，更新需從「關於」手動檢查</li>
+            </ul>
+            <a class="button primary" href="https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Portable-x64.exe">下載免安裝版</a>
+            <code>VideoDownloader-v1.1.0-Portable-x64.exe</code>
+          </article>
+        </div>
+        <div class="requirements">Windows 10 / 11 x64 · 下載影片需要網際網路連線</div>
+        <div class="trust-line">免費使用 · MIT 開放原始碼 · 無廣告</div>
+        <a class="github-link" href="https://github.com/bruce-yang-422/VideoDownloader/releases" target="_blank" rel="noopener">所有版本與 SHA256 校驗值 ↗</a>
       </div>
     </section>
 
     <section class="release" aria-labelledby="release-title">
       <div class="wrap release-grid">
         <div class="release-card">
-          <h3 id="release-title">最新版本</h3>
-          <p><strong>版本：1.0.0</strong><br>VideoDownloader 正式版，適用於 Windows 10 / 11 x64。</p>
-          <div class="release-meta"><span>Stable</span><span>2026-09-10 更新</span></div>
-          <div class="system-card"><h4>系統需求</h4><p>Windows 10 / 11 · x64 · 需要網路連線<br>約 230 MB 可用空間</p></div>
+          <h2 id="release-title">最新版本</h2>
+          <p><strong>版本：1.1.0</strong><br>新增免安裝版與介面縮放，適用於 Windows 10 / 11 x64。</p>
+          <div class="release-meta"><span>Stable</span><span><time datetime="2026-12-07">2026-12-07</time> 發布</span></div>
+          <div class="system-card"><h3>系統需求</h3><p>Windows 10 / 11 · x64 · 下載影片需要網路連線<br>安裝版約 230 MB；免安裝版約 700 MB 可用空間</p></div>
         </div>
         <div class="release-card">
-          <h3>版本更新內容</h3>
+          <h2>1.1.0 更新內容</h2>
           <ul class="release-list">
-            <li>支援 YouTube、Facebook、Instagram、Threads 與 X / Twitter。</li>
-            <li>依來源提供 4K、1080p、720p 等影片畫質與 MP4 / MKV 格式。</li>
-            <li>支援 MP3 / WAV 純音訊下載與音訊品質選擇。</li>
-            <li>提供多筆下載佇列、即時進度與下載完成狀態。</li>
-            <li>保留下載歷史，並可快速開啟檔案與下載資料夾。</li>
-            <li>首次啟動自動準備 yt-dlp 與 FFmpeg 核心工具。</li>
+            <li>新增免安裝版：單一 EXE，內附 yt-dlp、FFmpeg 與 ffprobe，可離線完成工具準備。</li>
+            <li>新增介面縮放：右上角可選 100%–200%，即時套用並記住設定。</li>
+            <li>安裝版會一併檢查並更新 FFmpeg / ffprobe，相同版本不重複下載。</li>
+            <li>更新 Logo 與應用程式圖示；核心狀態文字過長時改以省略號顯示。</li>
+            <li>延續 1.0.0 的功能：多平台辨識、4K / 8K 畫質、MP3 / WAV、下載佇列與紀錄。</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="faq" aria-labelledby="faq-title">
+    <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-title"><h2 id="faq-title">常見問題</h2><p>下載前想了解更多？先看看幾個常見問題。</p></div>
         <div class="faq-list">
+          <details class="faq-item"><summary>VideoDownloader 是免費的嗎？</summary><p>是。VideoDownloader 可免費使用、沒有廣告，原始碼以 MIT 授權公開在 GitHub。</p></details>
+          <details class="faq-item"><summary>支援哪些網站與輸出格式？</summary><p>可辨識 YouTube、Facebook、Instagram、Threads 與 X / Twitter。影片可輸出 MP4 或 MKV，純音訊可輸出 MP3 或 WAV。實際能否下載，仍取決於來源提供的格式與存取權限。</p></details>
+          <details class="faq-item"><summary>需要另外安裝 .NET、yt-dlp 或 FFmpeg 嗎？</summary><p>不需要。兩個版本都已內含 .NET 執行環境。安裝版第一次啟動時會自動下載 yt-dlp 與 FFmpeg，並以 SHA256 驗證；免安裝版已內附這些工具。</p></details>
+          <details class="faq-item"><summary>安裝版和免安裝版有什麼不同？</summary><p>安裝版約 51 MB，會建立開始功能表捷徑，第一次啟動時下載 yt-dlp 與 FFmpeg，之後啟動時自動檢查更新。免安裝版約 247 MB，內附所有工具，雙擊即可執行；第一次執行會解開到本機使用者資料夾，工具更新需從「關於」手動檢查。</p></details>
           <details class="faq-item"><summary>為什麼有些影片無法取得或下載？</summary><p>影片可能受到平台地區限制、年齡限制、來源下架或平台規則影響。請確認網址可在瀏覽器正常開啟，並稍後再試。</p></details>
           <details class="faq-item"><summary>私人或需要登入的影片可以下載嗎？</summary><p>目前主要支援公開可存取的內容。私人影片或需要登入、Cookie 驗證的內容可能無法取得。</p></details>
-          <details class="faq-item"><summary>第一次啟動為什麼需要等待？</summary><p>程式第一次啟動會自動準備 yt-dlp 與 FFmpeg，並檢查下載核心版本，因此需要一些時間與網路連線。</p></details>
+          <details class="faq-item"><summary>第一次啟動為什麼需要等待？</summary><p>安裝版第一次啟動會自動下載 yt-dlp 與 FFmpeg，需要一些時間與網路連線；免安裝版第一次執行則需要時間解開內附檔案。</p></details>
           <details class="faq-item"><summary>下載核心準備失敗怎麼辦？</summary><p>請確認網路連線正常後按「重試」。若仍然失敗，請到 GitHub Issues 回報錯誤訊息與系統版本。</p></details>
           <details class="faq-item"><summary>為什麼下載到 100% 還沒有完成？</summary><p>100% 代表串流下載完成，程式可能還在進行影片合併、轉檔或音訊處理，完成後才會顯示最終狀態。</p></details>
           <details class="faq-item"><summary>為什麼 Windows 顯示未知發行者？</summary><p>目前安裝程式尚未加入 Windows 程式碼簽章，因此 SmartScreen 可能顯示未知發行者。請確認安裝檔來自本網站或官方 GitHub Releases。</p></details>
@@ -251,8 +427,10 @@
       <a href="https://github.com/bruce-yang-422/VideoDownloader/releases" target="_blank" rel="noopener">Releases</a>
       <a href="https://github.com/bruce-yang-422/VideoDownloader/issues" target="_blank" rel="noopener">Issues</a>
       <a href="https://github.com/bruce-yang-422/VideoDownloader#readme" target="_blank" rel="noopener">使用說明</a>
+      <a href="https://github.com/bruce-yang-422/VideoDownloader/blob/main/LICENSE" target="_blank" rel="noopener license">MIT 授權</a>
     </nav>
-    <div class="footer-meta"><span>© 2026 Bruce Yang</span><span>Powered by yt-dlp &amp; FFmpeg</span></div>
+    <div class="footer-meta"><span>© 2026 Bruce Yang · MIT License</span><span>Powered by yt-dlp &amp; FFmpeg</span><span>頁面更新：<time datetime="2026-12-07">2026-12-07</time></span></div>
+    <p class="disclaimer">請只下載你有權使用的內容，並遵守各平台的服務條款。YouTube、Facebook、Instagram、Threads、X 為各自所有者的商標，本專案與這些平台無關。</p>
   </footer>
 </body>
 </html>

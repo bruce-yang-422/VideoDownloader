@@ -27,7 +27,7 @@ public sealed class YtDlpUpdateService
     }
 
     public async Task<CoreUpdateResult> EnsureLatestAsync(IProgress<string>? progress = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, bool checkUpdates = true)
     {
         await Gate.WaitAsync(cancellationToken);
         string? local = null;
@@ -36,6 +36,8 @@ public sealed class YtDlpUpdateService
         {
             progress?.Report("正在檢查下載核心…");
             local = await ReadVersionAsync(_path, cancellationToken);
+            if (!checkUpdates)
+                return new(local is not null, local, false, local is null ? "找不到可用的內附 yt-dlp，請按重試。" : null);
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             timeout.CancelAfter(TimeSpan.FromMinutes(3));
             var token = timeout.Token;

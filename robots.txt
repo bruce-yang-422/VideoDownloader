@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://videodownloader.stack-base.com/sitemap.xml

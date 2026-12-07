@@ -11,6 +11,13 @@ namespace VideoDownloader.Views;
 
 public partial class AboutWindow : Window
 {
+    internal void ApplyUiScale(double scale, double availableWidth, double availableHeight)
+    {
+        UiLayout.LayoutTransform = new Avalonia.Media.ScaleTransform(scale, scale);
+        Width = Math.Max(MinWidth, Math.Min(460 * scale, availableWidth));
+        Height = Math.Max(MinHeight, Math.Min(520 * scale, availableHeight));
+    }
+
     private readonly CancellationTokenSource _lifetime = new();
     private readonly Func<Task<string>>? _checkUpdates;
     private bool _busy;

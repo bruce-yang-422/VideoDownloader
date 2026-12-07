@@ -20,12 +20,17 @@ namespace VideoDownloader.Views;
 
 public partial class MainWindow : Window
 {
+    private static readonly int[] UiScales = [100, 125, 150, 175, 200];
+    private readonly double _defaultWindowWidth;
+    private readonly double _defaultWindowHeight;
+    private readonly double _defaultMinimumWidth;
+    private readonly double _defaultMinimumHeight;
     private readonly YtDlpService _downloader = new();
     private readonly CancellationTokenSource _lifetime = new();
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
     private CancellationTokenSource? _infoRequest;
     private Bitmap? _thumbnail;
-    private readonly UserDataService _userData = new();
+    private readonly UserDataService _userData;
     private UserSettings _settings = new(UserDataService.DefaultDownloadDirectory());
     private readonly ObservableCollection<DownloadRecord> _history = new();
     private CancellationTokenSource? _downloadRequest;
@@ -39,10 +44,27 @@ public partial class MainWindow : Window
     private string? _infoUrl;
     private string? _lastCompletedPath;
 
-    public MainWindow()
+    public MainWindow() : this(new UserDataService()) { }
+
+    public MainWindow(UserDataService userData)
     {
+        _userData = userData;
         InitializeComponent();
+        _defaultWindowWidth = Width;
+        _defaultWindowHeight = Height;
+        _defaultMinimumWidth = MinWidth;
+        _defaultMinimumHeight = MinHeight;
         LoadUserData();
+        UiScaleCombo.ItemsSource = UiScales.Select(scale => $"{scale}%").ToArray();
+        UiScaleCombo.SelectedIndex = Math.Max(0, Array.IndexOf(UiScales, _settings.UiScale));
+        ApplyUiScale();
+        UiLayout.SizeChanged += (_, _) => UpdateScaledContentWidth();
+        UiScaleCombo.SelectionChanged += (_, _) =>
+        {
+            ApplyUiScale();
+            ResizeWindowForUiScale();
+            SaveSettings();
+        };
         QueueListBox.ItemsSource = _queue.Items;
         _queue.Items.CollectionChanged += (_, _) =>
         {
@@ -70,10 +92,45 @@ public partial class MainWindow : Window
         };
     }
 
+    private void ApplyUiScale()
+    {
+        if (UiScaleCombo.SelectedIndex < 0) return;
+        var percent = UiScales[UiScaleCombo.SelectedIndex];
+        _settings = _settings with { UiScale = percent };
+        UiLayout.LayoutTransform = new ScaleTransform(percent / 100.0, percent / 100.0);
+        MainContentScroll.HorizontalScrollBarVisibility = percent == 100
+            ? Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+            : Avalonia.Controls.Primitives.ScrollBarVisibility.Auto;
+        UpdateScaledContentWidth();
+    }
+
+    private void UpdateScaledContentWidth()
+    {
+        MainContentGrid.Width = _settings.UiScale == 100 ? double.NaN
+            : Math.Max(780, UiLayout.Bounds.Width * 100 / _settings.UiScale - 64);
+    }
+
+    private void ResizeWindowForUiScale()
+    {
+        if (WindowState != WindowState.Normal || Screens.ScreenFromWindow(this) is not { } screen)
+            return;
+
+        var availableWidth = screen.WorkingArea.Width / screen.Scaling;
+        var availableHeight = screen.WorkingArea.Height / screen.Scaling * 0.8;
+        // Reduce both dimensions by the same factor when the automatic size hits the screen limit.
+        var scale = Math.Min(_settings.UiScale / 100.0,
+            Math.Min(availableWidth / _defaultWindowWidth, availableHeight / _defaultWindowHeight));
+        MinWidth = Math.Min(_defaultMinimumWidth, _defaultWindowWidth * scale);
+        MinHeight = Math.Min(_defaultMinimumHeight, _defaultWindowHeight * scale);
+        Width = Math.Floor(_defaultWindowWidth * scale);
+        Height = Math.Floor(_defaultWindowHeight * scale);
+    }
+
     private async void InitializeCore(object? sender, EventArgs e)
     {
         Opened -= InitializeCore;
-        await PrepareToolsAsync();
+        if (_settings.UiScale != 100) ResizeWindowForUiScale();
+        await PrepareToolsAsync(checkUpdates: !ToolDistribution.IsPortable);
     }
 
     private async void RetryTools_Click(object? sender, RoutedEventArgs e) => await PrepareToolsAsync();
@@ -87,10 +144,13 @@ public partial class MainWindow : Window
             await PrepareToolsAsync();
             return CoreStatusTextBlock.Text ?? "工具檢查完成。";
         });
+        if (Screens.ScreenFromWindow(this) is { } screen)
+            about.ApplyUiScale(_settings.UiScale / 100.0,
+                screen.WorkingArea.Width / screen.Scaling, screen.WorkingArea.Height / screen.Scaling);
         await about.ShowDialog(this);
     }
 
-    private async Task PrepareToolsAsync()
+    private async Task PrepareToolsAsync(bool checkUpdates = true)
     {
         if (_preparingTools || _downloading || _lifetime.IsCancellationRequested) return;
         _preparingTools = true;
@@ -106,9 +166,14 @@ public partial class MainWindow : Window
                 if (_checkingCore && !_lifetime.IsCancellationRequested) SetCoreStatus(message, "#A16207");
             });
             var result = await new YtDlpUpdateService(_downloader.ExecutablePath)
-                .EnsureLatestAsync(progress, _lifetime.Token);
+                .EnsureLatestAsync(progress, _lifetime.Token, checkUpdates);
             if (_lifetime.IsCancellationRequested) return;
-            if (result.IsReady) await new FfmpegSetupService().EnsureAsync(progress, _lifetime.Token);
+            if (result.IsReady)
+            {
+                var warning = await new FfmpegSetupService().EnsureAsync(progress, _lifetime.Token, checkUpdates);
+                if (warning is not null)
+                    result = result with { Warning = string.Join("；", new[] { result.Warning, warning }.OfType<string>()) };
+            }
             _checkingCore = false;
             _coreReady = result.IsReady;
             RetryToolsButton.IsVisible = !result.IsReady || result.Warning is not null;
@@ -413,9 +478,8 @@ public partial class MainWindow : Window
     private void SaveSettings()
     {
         var path = SavePathTextBox.Text?.Trim() ?? "";
-        if (!Path.IsPathFullyQualified(path)) return;
         var format = (FormatComboBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "mp4";
-        _settings = _settings with { SaveDirectory = path, Format = format };
+        _settings = _settings with { SaveDirectory = Path.IsPathFullyQualified(path) ? path : _settings.SaveDirectory, Format = format };
         if (QualityComboBox.SelectedItem is AudioQuality quality)
             _settings = format == "wav" ? _settings with { WavQuality = quality.Value } : _settings with { Mp3Quality = quality.Value };
         try { _userData.Save("settings.json", _settings); }
