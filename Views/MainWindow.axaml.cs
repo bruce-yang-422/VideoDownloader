@@ -55,6 +55,21 @@ public partial class MainWindow : Window
         _defaultMinimumWidth = MinWidth;
         _defaultMinimumHeight = MinHeight;
         LoadUserData();
+        LocalizationService.SetLanguage(_settings.Language ?? LocalizationService.DetectSystemLanguage());
+        _settings = _settings with { Language = LocalizationService.CurrentCode };
+        LanguageCombo.ItemsSource = LocalizationService.Languages;
+        LanguageCombo.SelectedItem = LocalizationService.Languages.First(x => x.Code == LocalizationService.CurrentCode);
+        LocalizationService.Apply(this);
+        LanguageCombo.SelectionChanged += (_, _) =>
+        {
+            if (LanguageCombo.SelectedItem is not LanguageOption language) return;
+            LocalizationService.SetLanguage(language.Code);
+            _settings = _settings with { Language = language.Code };
+            LocalizationService.Apply(this);
+            UpdateQualityOptions();
+            DetectPlatform();
+            SaveSettings();
+        };
         UiScaleCombo.ItemsSource = UiScales.Select(scale => $"{scale}%").ToArray();
         UiScaleCombo.SelectedIndex = Math.Max(0, Array.IndexOf(UiScales, _settings.UiScale));
         ApplyUiScale();
@@ -69,7 +84,7 @@ public partial class MainWindow : Window
         _queue.Items.CollectionChanged += (_, _) =>
         {
             QueuePanel.IsVisible = _queue.Items.Count > 0;
-            QueueCountText.Text = $"下載佇列 · {_queue.Items.Count}";
+            QueueCountText.Text = $"{LocalizationService.T("下載佇列")} · {_queue.Items.Count}";
         };
         HistoryListBox.ItemsSource = _history;
         HistoryListBox.SelectedItem = _history.FirstOrDefault();
@@ -81,7 +96,7 @@ public partial class MainWindow : Window
         DetectPlatform();
         FormatComboBox.SelectionChanged += (_, _) => { UpdateQualityOptions(); SaveSettings(); };
         UpdateQualityOptions();
-        SetCoreStatus("正在檢查下載核心…", "#A16207");
+        SetCoreStatus(LocalizationService.T("正在檢查下載核心…"), "#A16207");
         Opened += InitializeCore;
         Closed += (_, _) =>
         {
@@ -262,12 +277,12 @@ public partial class MainWindow : Window
         _thumbnail?.Dispose();
         _thumbnail = null;
         ThumbnailPlaceholder.IsVisible = true;
-        VideoTitleTextBlock.Text = "等待影片網址";
-        VideoDetailsTextBlock.Text = "取得影片資訊後，作者與時長將顯示於此。";
+        VideoTitleTextBlock.Text = LocalizationService.T("等待影片網址");
+        VideoDetailsTextBlock.Text = LocalizationService.T("取得影片資訊後，作者與時長將顯示於此。");
         try
         {
             if (!_coreReady || !YtDlpService.IsValidUrl(url)) return;
-            VideoTitleTextBlock.Text = "正在取得影片資訊…";
+            VideoTitleTextBlock.Text = LocalizationService.T("正在取得影片資訊…");
             await Task.Delay(650, token);
             var info = await _downloader.GetInfoAsync(url, token);
             token.ThrowIfCancellationRequested();
@@ -301,7 +316,7 @@ public partial class MainWindow : Window
         {
             if (!token.IsCancellationRequested)
             {
-                VideoTitleTextBlock.Text = "無法取得影片資訊";
+                VideoTitleTextBlock.Text = LocalizationService.T("無法取得影片資訊");
                 VideoDetailsTextBlock.Text = ex.Message;
             }
         }
@@ -318,13 +333,13 @@ public partial class MainWindow : Window
         var url = UrlTextBox.Text?.Trim() ?? string.Empty;
         if (!YtDlpService.IsValidUrl(url))
         {
-            DownloadStatusTextBlock.Text = "請先輸入有效的影片網址";
+            DownloadStatusTextBlock.Text = LocalizationService.T("請先輸入有效的影片網址");
             return;
         }
         var format = (FormatComboBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "mp4";
         if (_videoInfo is null || _infoUrl != url || QualityComboBox.SelectedItem is null)
         {
-            DownloadStatusTextBlock.Text = "請等待影片資訊載入，並選擇可用的品質";
+            DownloadStatusTextBlock.Text = LocalizationService.T("請等待影片資訊載入，並選擇可用的品質");
             return;
         }
         var options = new DownloadOptions(format, QualityComboBox.SelectedItem as VideoQuality,
@@ -332,12 +347,12 @@ public partial class MainWindow : Window
         var directory = SavePathTextBox.Text?.Trim() ?? "";
         if (!Path.IsPathFullyQualified(directory))
         {
-            DownloadStatusTextBlock.Text = "請選擇完整的儲存路徑";
+            DownloadStatusTextBlock.Text = LocalizationService.T("請選擇完整的儲存路徑");
             return;
         }
         if (_queue.Items.Any(j => j.Url == url && j.Options == options && j.Directory == directory))
         {
-            DownloadStatusTextBlock.Text = "相同設定的網址已在佇列中";
+            DownloadStatusTextBlock.Text = LocalizationService.T("相同設定的網址已在佇列中");
             return;
         }
         SaveSettings();
@@ -363,7 +378,7 @@ public partial class MainWindow : Window
         SaveSettings();
         _downloading = true;
         RetryToolsButton.IsEnabled = false;
-        DownloadButton.Content = "加入下載佇列";
+        DownloadButton.Content = LocalizationService.T("加入下載佇列");
         CancelDownloadButton.IsVisible = true;
         CancelDownloadButton.IsEnabled = true;
         DownloadProgressBar.Value = 0;
@@ -372,7 +387,7 @@ public partial class MainWindow : Window
         SpeedTextBlock.Text = "-- MB/s";
         DownloadedTextBlock.Text = "-- MB";
         EtaTextBlock.Text = "--:--";
-        DownloadStatusTextBlock.Text = "正在準備下載…";
+        DownloadStatusTextBlock.Text = LocalizationService.T("正在準備下載…");
         try
         {
             var progress = new Progress<DownloadProgress>(value =>
@@ -399,7 +414,7 @@ public partial class MainWindow : Window
         catch (OperationCanceledException) when (request.IsCancellationRequested)
         {
             status = "已取消";
-            DownloadStatusTextBlock.Text = "已取消下載";
+            DownloadStatusTextBlock.Text = LocalizationService.T("已取消下載");
             PercentTextBlock.Text = "—";
             SetCompletion(null);
         }
@@ -411,7 +426,7 @@ public partial class MainWindow : Window
             job.Status = status;
             _downloading = false;
             RetryToolsButton.IsEnabled = !_preparingTools;
-            DownloadButton.Content = "開始下載／加入佇列";
+            DownloadButton.Content = LocalizationService.T("開始下載／加入佇列");
             DownloadButton.IsVisible = true;
             CancelDownloadButton.IsVisible = false;
             SavePathTextBox.IsReadOnly = false;
@@ -429,7 +444,7 @@ public partial class MainWindow : Window
     {
         var format = (FormatComboBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "mp4";
         var audioOnly = format is "mp3" or "wav";
-        QualityLabel.Text = audioOnly ? "音訊品質" : "影片畫質";
+        QualityLabel.Text = LocalizationService.T(audioOnly ? "音訊品質" : "影片畫質");
         _updatingQuality = true;
         QualityComboBox.ItemsSource = null;
         if (_videoInfo is not null)
@@ -606,7 +621,7 @@ public partial class MainWindow : Window
         var url = UrlTextBox.Text?.Trim() ?? string.Empty;
         if (url.Length == 0)
         {
-            ShowPlatform("等待網址", "貼上網址後將自動辨識來源平台");
+            ShowPlatform(LocalizationService.T("等待網址"), LocalizationService.T("貼上網址後將自動辨識來源平台"));
             return;
         }
 
@@ -614,23 +629,23 @@ public partial class MainWindow : Window
             (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps) ||
             string.IsNullOrEmpty(uri.Host))
         {
-            ShowPlatform("網址格式不正確", "請輸入完整的 http:// 或 https:// 網址");
+            ShowPlatform(LocalizationService.T("網址格式不正確"), LocalizationService.T("請輸入完整的 http:// 或 https:// 網址"));
             return;
         }
 
         var host = uri.IdnHost.TrimEnd('.');
         if (MatchesDomain(host, "youtube.com") || MatchesDomain(host, "youtu.be"))
-            ShowPlatform("YouTube", "已辨識為 YouTube 網址");
+            ShowPlatform("YouTube", LocalizationService.T("已辨識為 YouTube 網址"));
         else if (MatchesDomain(host, "facebook.com") || MatchesDomain(host, "fb.watch"))
-            ShowPlatform("Facebook", "已辨識為 Facebook 網址");
+            ShowPlatform("Facebook", LocalizationService.T("已辨識為 Facebook 網址"));
         else if (MatchesDomain(host, "instagram.com"))
-            ShowPlatform("Instagram", "已辨識為 Instagram 網址");
+            ShowPlatform("Instagram", LocalizationService.T("已辨識為 Instagram 網址"));
         else if (MatchesDomain(host, "threads.net") || MatchesDomain(host, "threads.com"))
-            ShowPlatform("Threads", "已辨識為 Threads 網址");
+            ShowPlatform("Threads", LocalizationService.T("已辨識為 Threads 網址"));
         else if (MatchesDomain(host, "x.com") || MatchesDomain(host, "twitter.com"))
-            ShowPlatform("X / Twitter", "已辨識為 X / Twitter 網址");
+            ShowPlatform("X / Twitter", LocalizationService.T("已辨識為 X / Twitter 網址"));
         else
-            ShowPlatform("其他網站", "將由下載核心確認此網址是否支援");
+            ShowPlatform(LocalizationService.T("其他網站"), LocalizationService.T("將由下載核心確認此網址是否支援"));
     }
 
     private static bool MatchesDomain(string host, string domain)

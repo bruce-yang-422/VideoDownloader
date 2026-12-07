@@ -27,6 +27,7 @@ public partial class AboutWindow : Window
     public AboutWindow(Func<Task<string>>? checkUpdates)
     {
         InitializeComponent();
+        LocalizationService.Apply(this);
         _checkUpdates = checkUpdates;
         VersionText.Text = $"Version {AboutInfoService.Version}";
         ReleaseStatusText.Text = AboutInfoService.ReleaseStatus;

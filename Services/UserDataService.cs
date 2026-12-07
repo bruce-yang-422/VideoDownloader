@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace VideoDownloader.Services;
 
-public sealed record UserSettings(string SaveDirectory, string Format = "mp4", string Mp3Quality = "0", string WavQuality = "s16", int UiScale = 100);
+public sealed record UserSettings(string SaveDirectory, string Format = "mp4", string Mp3Quality = "0", string WavQuality = "s16", int UiScale = 100, string? Language = null);
 public sealed record DownloadRecord(string Title, string Platform, string Quality, DateTimeOffset CompletedAt,
     string? FilePath, string Directory, string Status, string? Error)
 {
