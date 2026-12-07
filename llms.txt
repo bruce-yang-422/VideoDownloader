@@ -4,7 +4,7 @@
 
 ## 重點資訊
 
-- 最新版本：1.1.0，2026-12-07 發布（首個正式版 1.0.0 於 2026-09-10 發布）
+- 最新版本：1.1.1，2026-12-07 發布（首個正式版 1.0.0 於 2026-09-10 發布）
 - 發行方式：安裝版（Setup，約 51 MB，啟動時自動更新工具）與免安裝版（Portable，約 247 MB，內附 yt-dlp、FFmpeg、ffprobe，可離線完成工具準備）
 - 作業系統：Windows 10 / 11，x64；安裝版約需 230 MB，免安裝版約需 700 MB 可用空間；下載影片需要網路連線
 - 價格：免費、無廣告
@@ -20,8 +20,8 @@
 ## 連結
 
 - [官方網站](https://videodownloader.stack-base.com/)
-- [下載安裝版 v1.1.0](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Setup-x64.exe)
-- [下載免安裝版 v1.1.0](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Portable-x64.exe)
+- [下載安裝版 v1.1.1](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.1/VideoDownloader-v1.1.1-Setup-x64.exe)
+- [下載免安裝版 v1.1.1](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.1/VideoDownloader-v1.1.1-Portable-x64.exe)
 - [GitHub 原始碼與說明](https://github.com/bruce-yang-422/VideoDownloader)
 - [版本發布](https://github.com/bruce-yang-422/VideoDownloader/releases)
 - [問題回報](https://github.com/bruce-yang-422/VideoDownloader/issues)

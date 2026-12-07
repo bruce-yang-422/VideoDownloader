@@ -3,7 +3,7 @@
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4.svg)
 ![Avalonia](https://img.shields.io/badge/Avalonia-12.1.2-8B5CF6.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D4.svg)
-![Version](https://img.shields.io/badge/Version-1.1.0-blue.svg)
+![Version](https://img.shields.io/badge/Version-1.1.1-blue.svg)
 ![Status](https://img.shields.io/badge/Status-Stable-10B981.svg)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -38,21 +38,21 @@ VideoDownloader 是一套 Windows 桌面影音下載工具。貼上網址後即�
 
 | 版本 | 檔案 | 大小 | 適合 |
 | --- | --- | --- | --- |
-| 安裝版（推薦） | [`VideoDownloader-v1.1.0-Setup-x64.exe`](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Setup-x64.exe) | 約 51 MB | 想要開始功能表捷徑、自動更新下載工具 |
-| 免安裝版 | [`VideoDownloader-v1.1.0-Portable-x64.exe`](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.0/VideoDownloader-v1.1.0-Portable-x64.exe) | 約 247 MB | 不想安裝、需要離線準備工具，或放在隨身碟使用 |
+| 安裝版（推薦） | [`VideoDownloader-v1.1.1-Setup-x64.exe`](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.1/VideoDownloader-v1.1.1-Setup-x64.exe) | 約 51 MB | 想要開始功能表捷徑、自動更新下載工具 |
+| 免安裝版 | [`VideoDownloader-v1.1.1-Portable-x64.exe`](https://github.com/bruce-yang-422/VideoDownloader/releases/download/v1.1.1/VideoDownloader-v1.1.1-Portable-x64.exe) | 約 247 MB | 不想安裝、需要離線準備工具，或放在隨身碟使用 |
 
 > [!WARNING]
 > 兩個 EXE 都尚未進行程式碼簽署，Windows SmartScreen 可能顯示「無法辨識的發行者」。請確認檔案來自官方 Releases，再選擇「其他資訊」→「仍要執行」。
 
 ### 安裝版
 
-1. 執行 `VideoDownloader-v1.1.0-Setup-x64.exe`。程式會安裝到 `%LOCALAPPDATA%\Programs\VideoDownloader`（約 230 MB），不需要系統管理員權限。
+1. 執行 `VideoDownloader-v1.1.1-Setup-x64.exe`。程式會安裝到 `%LOCALAPPDATA%\Programs\VideoDownloader`（約 230 MB），不需要系統管理員權限。
 2. 從開始功能表或桌面捷徑開啟 VideoDownloader。
 3. 第一次啟動會下載並驗證 yt-dlp 與 FFmpeg，之後每次啟動自動檢查更新。
 
 ### 免安裝版
 
-雙擊 `VideoDownloader-v1.1.0-Portable-x64.exe` 即可啟動。第一次執行會把內附的主程式、.NET 和工具解開到 `%LOCALAPPDATA%\VideoDownloader\Portable\`（約 450 MB），之後直接啟動，工具準備可離線完成。要更新下載工具，請開啟「關於」並按「檢查更新」。
+雙擊 `VideoDownloader-v1.1.1-Portable-x64.exe` 即可啟動。第一次執行會把內附的主程式、.NET 和工具解開到 `%LOCALAPPDATA%\VideoDownloader\Portable\`（約 450 MB），之後直接啟動，工具準備可離線完成。要更新下載工具，請開啟「關於」並按「檢查更新」。
 
 設定與下載紀錄和安裝版共用，同一台電腦上切換版本不會遺失。
 
@@ -142,7 +142,7 @@ VideoDownloader/
 
 ## 版本紀錄
 
-**1.1.0（2026-12-07）**
+**1.1.1（2026-12-07）**
 
 - 新增免安裝版：單一 EXE，內附 yt-dlp、FFmpeg 與 ffprobe。
 - 新增介面縮放（100%–200%），即時套用並保存。
